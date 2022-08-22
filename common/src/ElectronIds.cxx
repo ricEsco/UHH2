@@ -18,7 +18,7 @@ bool Electron_MINIIso::operator()(const Electron& ele, const uhh2::Event&) const
 
 bool Electron_CutBasedID(const Electron& ele_, const uhh2::Event& evt_, const std::string& tuning_, const std::string& wp_, const bool apply_iso_cut_){
 
-  throw std::runtime_error("This usage of electron ID is deprecated, please use the tag method from the Electron.h class instead!");
+  //throw std::runtime_error("This usage of electron ID is deprecated, please use the tag method from the Electron.h class instead!");
 
   bool pass(false);
 
@@ -39,7 +39,7 @@ bool Electron_CutBasedID(const Electron& ele_, const uhh2::Event& evt_, const st
 
 bool Electron_CutBasedID(const Electron& ele_, const uhh2::Event& evt_, const std::string& tuning_, const std::string& eleSC_pos_, const int wp_idx_, const bool apply_iso_cut_){
 
-  throw std::runtime_error("This usage of electron ID is deprecated, please use the tag method from the Electron.h class instead!");
+  //throw std::runtime_error("This usage of electron ID is deprecated, please use the tag method from the Electron.h class instead!");
 
   assert(evt_.pvs);
   if(!evt_.pvs->size()) return false;
