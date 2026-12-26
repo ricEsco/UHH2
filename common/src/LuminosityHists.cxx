@@ -21,14 +21,8 @@ bool operator<(const run_lumi & rl1, const run_lumi & rl2){
 }
 
 
-LuminosityHists::LuminosityHists(uhh2::Context & ctx,
-                                const std::string & dirname,
-				const std::string & triggername,
-				bool do_inst_lumi_hist) :
-    Hists(ctx, dirname),
-    triggername_(triggername),
-    do_inst_lumi_hist_(do_inst_lumi_hist)
-{
+LuminosityHists::LuminosityHists(uhh2::Context & ctx, const std::string & dirname, const std::string & triggername, bool do_inst_lumi_hist):
+Hists(ctx, dirname), triggername_(triggername), do_inst_lumi_hist_(do_inst_lumi_hist){
     lumi_per_bin = string2double(ctx.get("lumihists_lumi_per_bin", "50.0"));
     if(lumi_per_bin <= 0.0) {
         throw runtime_error("lumihists_lumi_per_bin is <= 0.0; this is not allowed");

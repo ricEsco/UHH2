@@ -20,13 +20,16 @@ def OpenTFile(fname):
     ntuple.Close()
     return True
 
-def VerifyFile(fname,timeout=10):
+def VerifyFile(fname,timeout=120):
+    # NB: the first files opened pay ROOT's cold start-up (libraries, dictionaries); with 10 workers starting simultaneously this exceeded the old 10 s timeout for perfectly good files
     p = multiprocessing.Process(target=OpenTFile, args=(fname,))
     p.start()
     startTime = time.time()
     while (time.time() - startTime)<timeout:
         if not p.is_alive():
+            p.join()
             return True
+        time.sleep(0.1)
     if p.is_alive():
         p.terminate()
         p.join()
@@ -55,11 +58,11 @@ def read_tree(rootDir, progress_bar=None):
     except Exception as e:
         print 'unable to count events in root file',rootDir
         print e
-        return numberOfweightedEntries
+        return None
     w = output.splitlines()[-1]
     if not w.replace(".","").replace("-","").isdigit():
         print "Problem while trying to convert countNumberEvents output to float. Affected ntuple:", rootDir
-        return numberOfweightedEntries
+        return None
     numberOfweightedEntries = float(w)
     if progress_bar: progress_bar.update(1)
     return numberOfweightedEntries
@@ -75,6 +78,7 @@ def read_treeFast(rootDir, progress_bar=None):
     except Exception as e:
         print 'unable to count events in root file',rootDir
         print e
+        fastentries = None
     if progress_bar: progress_bar.update(1)
     return fastentries
 
@@ -101,8 +105,11 @@ def readEntries(worker, xmlfiles, fast=False):
         pool.join()
         progress_bar.close()
         entries_per_rootfile = [result.get() for result in entries_per_rootfile]
-        print 'Done.', ('Number of events:' if fast else 'Sum of event weights:'), sum(entries_per_rootfile)
-        result_list.append(sum(entries_per_rootfile))
+        n_failed = sum(1 for n in entries_per_rootfile if n is None)
+        total = sum(n for n in entries_per_rootfile if n is not None)
+        print 'Done.', ('Number of events:' if fast else 'Sum of event weights:'), total
+        if n_failed: print 'WARNING: %d file(s) could not be read and are marked FAILED in %s -- check them, they are NOT counted' % (n_failed, xml)
+        result_list.append(total)
         commentOutEmptyRootFiles(xml, entries_per_rootfile,fast)
     return result_list
 
@@ -122,7 +129,9 @@ def commentOutEmptyRootFiles(xmlfile, entries_per_rootfile,fast=False):
         for line in file.readlines():
             if '.root' in line:
                 line = '<In FileName="'+line.split('"')[1]+'" Lumi="0.0"/>'
-                if entries_per_rootfile[i_] == 0:
+                if entries_per_rootfile[i_] is None:
+                    line = '<!--FAILED {} -->'.format(line)
+                elif entries_per_rootfile[i_] == 0:
                     line = '<!--EMPTY {} -->'.format(line)
                 newText.append(line + "\n")
                 i_ += 1
@@ -133,7 +142,7 @@ def commentOutEmptyRootFiles(xmlfile, entries_per_rootfile,fast=False):
         for line in newText:
             outputfile.write(line)
         method = 'fast' if fast else 'weights'
-        outputfile.write('<!-- < NumberEntries="'+str(sum(entries_per_rootfile))+'" Method='+method+' /> -->\n')
+        outputfile.write('<!-- < NumberEntries="'+str(sum(n for n in entries_per_rootfile if n is not None))+'" Method='+method+' /> -->\n')
 
 
 if __name__ == "__main__":

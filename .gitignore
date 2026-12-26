@@ -25,3 +25,8 @@ JRDatabase/*
 pydump.py
 Makefile.local
 JetsTest/*
+JECDatabase/
+JRDatabase/
+MLCorner/
+ZprimeSemiLeptonic/
+common/UHH2-datasets/
