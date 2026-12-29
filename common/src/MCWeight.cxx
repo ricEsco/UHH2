@@ -328,9 +328,9 @@ bool MCScaleVariation::process(Event & event){
       event.set(h_murmuf_dyn3_weight_noneup_, event.genInfo->systweights().at(18)/event.genInfo->originalXWGTUP());
       event.set(h_murmuf_dyn4_weight_noneup_, event.genInfo->systweights().at(19)/event.genInfo->originalXWGTUP());
       event.set(h_murmuf_weight_downdown_, event.genInfo->systweights().at(40)/event.genInfo->originalXWGTUP());
-      event.set(h_murmuf_dyn4_weight_downdown_, event.genInfo->systweights().at(41)/event.genInfo->originalXWGTUP());
-      event.set(h_murmuf_dyn4_weight_downdown_, event.genInfo->systweights().at(42)/event.genInfo->originalXWGTUP());
-      event.set(h_murmuf_dyn4_weight_downdown_, event.genInfo->systweights().at(43)/event.genInfo->originalXWGTUP());
+      event.set(h_murmuf_dyn1_weight_downdown_, event.genInfo->systweights().at(41)/event.genInfo->originalXWGTUP());
+      event.set(h_murmuf_dyn2_weight_downdown_, event.genInfo->systweights().at(42)/event.genInfo->originalXWGTUP());
+      event.set(h_murmuf_dyn3_weight_downdown_, event.genInfo->systweights().at(43)/event.genInfo->originalXWGTUP());
       event.set(h_murmuf_dyn4_weight_downdown_, event.genInfo->systweights().at(44)/event.genInfo->originalXWGTUP());
       event.set(h_murmuf_weight_downnone_, event.genInfo->systweights().at(10)/event.genInfo->originalXWGTUP());
       event.set(h_murmuf_dyn1_weight_downnone_, event.genInfo->systweights().at(11)/event.genInfo->originalXWGTUP());
